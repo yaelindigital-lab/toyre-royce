@@ -93,28 +93,29 @@
       s.addEventListener('animationend', () => s.remove());
       smoke.appendChild(s);
     }
-    // תותחי עשן משני צידי המסך
+    // סילוני עשן צרים משני צידי המסך, כמו בהופעה
     ['l', 'r'].forEach(side => {
       for (let i = 0; i < 2; i++) {
         const c = document.createElement('i');
         const dir = side === 'l' ? 1 : -1;
         c.className = side;
-        c.style.cssText = `--w:${Math.round(22 + Math.random() * 8)}vw;--x:${Math.round(dir * (6 + Math.random() * 6))}vw;--y:${-Math.round(25 + Math.random() * 20)}vh;--s:${(1.3 + Math.random() * .3).toFixed(2)};--t:1.6s;animation-delay:${i * 150}ms`;
+        c.style.cssText = `--p:${(3 + i * 7 + Math.random() * 2).toFixed(1)}vw;--w:${Math.round(5 + Math.random() * 2)}vw;--h:${Math.round(55 + Math.random() * 20)}vh;--r:${(dir * (4 + Math.random() * 5)).toFixed(1)}deg;--t:1.1s;animation-delay:${i * 90}ms`;
         c.addEventListener('animationend', () => c.remove());
         screenSmoke.appendChild(c);
       }
     });
   };
-  const smokeFor = ms => {
-    clearTimeout(smokeTimer); puff();
-    smokeTimer = setTimeout(puff, ms);
+  const smokeFor = bursts => {
+    clearInterval(smokeTimer); puff();
+    let n = 1;
+    smokeTimer = setInterval(() => { puff(); if (++n >= bursts) clearInterval(smokeTimer); }, 450);
   };
   const setSnd = on => snd.setAttribute('aria-pressed', on);
   snd.addEventListener('click', () => {
     if (sndA.paused) {
-      setSnd(true); smokeFor(1100);
+      setSnd(true); smokeFor(5);
       sndA.play().catch(() => setTimeout(() => setSnd(false), 3000));
-    } else { sndA.pause(); setSnd(false); clearTimeout(smokeTimer); }
+    } else { sndA.pause(); setSnd(false); clearInterval(smokeTimer); }
   });
   sndA.addEventListener('ended', () => { sndA.currentTime = 0; setSnd(false); });
 
