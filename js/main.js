@@ -84,7 +84,7 @@
 
   // כפתור צליל בהירו
   // כפתור צליל צף – ניגון הכנסת ספר תורה ופולסים של עשן
-  const snd = $('.snd'), sndA = $('.snd-audio'), smoke = $('.smoke');
+  const snd = $('.snd'), sndA = $('.snd-audio'), smoke = $('.smoke'), screenSmoke = $('.smoke-screen');
   let smokeTimer;
   const puff = () => {
     for (let i = 0; i < 3; i++) {
@@ -93,10 +93,21 @@
       s.addEventListener('animationend', () => s.remove());
       smoke.appendChild(s);
     }
+    // תותחי עשן משני צידי המסך
+    ['l', 'r'].forEach(side => {
+      for (let i = 0; i < 3; i++) {
+        const c = document.createElement('i');
+        const dir = side === 'l' ? 1 : -1;
+        c.className = side;
+        c.style.cssText = `--w:${Math.round(38 + Math.random() * 30)}vw;--x:${Math.round(dir * (25 + Math.random() * 35))}vw;--y:${-Math.round(40 + Math.random() * 70)}vh;--s:${(1.6 + Math.random() * 1.2).toFixed(2)};--t:${(3.6 + Math.random() * 1.6).toFixed(2)}s;animation-delay:${i * 180 + Math.random() * 150}ms`;
+        c.addEventListener('animationend', () => c.remove());
+        screenSmoke.appendChild(c);
+      }
+    });
   };
   const smokeFor = ms => {
     clearInterval(smokeTimer); puff();
-    smokeTimer = setInterval(puff, 550);
+    smokeTimer = setInterval(puff, 700);
     setTimeout(() => clearInterval(smokeTimer), ms);
   };
   const setSnd = on => snd.setAttribute('aria-pressed', on);
