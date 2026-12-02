@@ -83,8 +83,30 @@
   loop();
 
   // כפתור צליל בהירו
-  const snd = $('.snd');
-  snd.addEventListener('click', () => snd.setAttribute('aria-pressed', snd.getAttribute('aria-pressed') !== 'true'));
+  // כפתור צליל צף – ניגון הכנסת ספר תורה ופולסים של עשן
+  const snd = $('.snd'), sndA = $('.snd-audio'), smoke = $('.smoke');
+  let smokeTimer;
+  const puff = () => {
+    for (let i = 0; i < 3; i++) {
+      const s = document.createElement('i');
+      s.style.cssText = `--x:${Math.round(-70 + Math.random() * 90)}px;--y:${Math.round(90 + Math.random() * 160)}px;--s:${(2 + Math.random() * 1.6).toFixed(2)};--t:${(2.2 + Math.random()).toFixed(2)}s;animation-delay:${i * 140}ms`;
+      s.addEventListener('animationend', () => s.remove());
+      smoke.appendChild(s);
+    }
+  };
+  const smokeFor = ms => {
+    clearInterval(smokeTimer); puff();
+    smokeTimer = setInterval(puff, 550);
+    setTimeout(() => clearInterval(smokeTimer), ms);
+  };
+  const setSnd = on => snd.setAttribute('aria-pressed', on);
+  snd.addEventListener('click', () => {
+    if (sndA.paused) {
+      setSnd(true); smokeFor(4500);
+      sndA.play().catch(() => setTimeout(() => setSnd(false), 4500));
+    } else { sndA.pause(); setSnd(false); clearInterval(smokeTimer); }
+  });
+  sndA.addEventListener('ended', () => { sndA.currentTime = 0; setSnd(false); });
 
   // נגני אודיו
   const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00';
