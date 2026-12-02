@@ -79,9 +79,9 @@ section{position:relative}
 .smoke i{position:absolute;left:0;top:0;width:calc(110 * var(--u));height:calc(110 * var(--u));min-width:80px;min-height:80px;border-radius:50%;background:radial-gradient(circle,rgba(238,232,222,.9) 0,rgba(170,160,146,.45) 42%,transparent 70%);filter:blur(7px);transform:translate(-50%,-50%) scale(.2);opacity:0;animation:puff var(--t,2.6s) ease-out forwards}
 @keyframes puff{15%{opacity:.9}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% - var(--y))) scale(var(--s,2.6))}}
 .smoke-screen{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
-.smoke-screen i{position:absolute;bottom:-25vh;width:var(--w);height:var(--w);border-radius:50%;background:radial-gradient(circle,rgba(246,242,236,.95) 0,rgba(214,206,196,.7) 35%,rgba(170,162,152,.25) 58%,transparent 70%);filter:blur(18px);opacity:0;animation:cloud var(--t) cubic-bezier(.2,.6,.3,1) forwards}
-.smoke-screen i.l{left:-20vw}.smoke-screen i.r{right:-20vw}
-@keyframes cloud{0%{opacity:0;transform:translate(0,0) scale(.3)}18%{opacity:.95}65%{opacity:.85}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s))}}
+.smoke-screen i{position:absolute;bottom:-14vh;width:var(--w);height:var(--w);border-radius:50%;background:radial-gradient(circle,rgba(246,242,236,.8) 0,rgba(214,206,196,.45) 35%,rgba(170,162,152,.15) 58%,transparent 70%);filter:blur(16px);opacity:0;animation:cloud var(--t) cubic-bezier(.2,.6,.3,1) forwards}
+.smoke-screen i.l{left:-12vw}.smoke-screen i.r{right:-12vw}
+@keyframes cloud{0%{opacity:0;transform:translate(0,0) scale(.4)}30%{opacity:.6}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s))}}
 @media (hover:hover) and (pointer:fine){html,a,button,summary,label,input,.wave{cursor:url(../assets/img/cursor-yad-2.png) 11 6,auto;cursor:-webkit-image-set(url(../assets/img/cursor-yad-2.png) 1x,url(../assets/img/cursor-yad-2@2x.png) 2x) 11 6,auto}input{cursor:text}}
 
 /* אודות */
