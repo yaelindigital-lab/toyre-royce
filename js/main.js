@@ -93,13 +93,17 @@
     el.addEventListener('animationend', () => el.remove());
     stage.appendChild(el);
   };
+  // סילוני עשן: כל סילון הוא זרם מהיר של פחזניות שעולות מנחיר בתחתית הצד
+  const jet = (x, dir, color, delay) => {
+    for (let i = 0; i < 22; i++) {
+      const spread = (Math.random() - .5) * 4;
+      add('jet', `left:${x}vw;--c:${color};--w:${(4 + Math.random() * 2).toFixed(1)}vw;--x:${(dir * (4 + Math.random() * 5) + spread).toFixed(1)}vw;--y:${-Math.round(45 + Math.random() * 25)}vh;--s:${(3 + Math.random() * 1.5).toFixed(2)};--t:${(1.3 + Math.random() * .5).toFixed(2)}s;animation-delay:${delay + i * 25}ms`);
+    }
+  };
   const fogUp = () => {
-    ['l', 'r'].forEach((side, si) => {
-      const dir = side === 'l' ? 1 : -1;
-      add(`beam ${side}`, `--c:${COLORS[(si * 2) % 4]}`);
-      for (let i = 0; i < 4; i++) {
-        add(`fog ${side}`, `--c:${COLORS[(i + si) % 4]};--w:${Math.round(40 + Math.random() * 20)}vw;--h:${Math.round(22 + Math.random() * 12)}vh;--x:${Math.round(dir * (22 + Math.random() * 18))}vw;--t:${(3 + Math.random() * .6).toFixed(2)}s;animation-delay:${i * 160}ms;bottom:${-9 + i * 3}vh`);
-      }
+    [0, 900].forEach((t, b) => {
+      jet(4, 1, COLORS[b % 4], t); jet(13, 1, COLORS[(b + 1) % 4], t + 120);
+      jet(96, -1, COLORS[(b + 2) % 4], t); jet(87, -1, COLORS[(b + 3) % 4], t + 120);
     });
   };
   const openMenu = on => { menu.hidden = !on; snd.setAttribute('aria-expanded', on); };

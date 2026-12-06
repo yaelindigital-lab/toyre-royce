@@ -90,13 +90,9 @@ section{position:relative}
 
 /* עשן במה צבעוני */
 .stage{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
-.stage .beam{position:absolute;top:-8vh;width:26vw;height:95vh;background:linear-gradient(to bottom,var(--c) 0,transparent 90%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(14px);opacity:0;transform-origin:50% 0;animation:beam 3.6s ease-in-out forwards}
-.stage .beam.l{left:-4vw;transform:rotate(-24deg)}.stage .beam.r{right:-4vw;transform:rotate(24deg)}
-@keyframes beam{25%,65%{opacity:.4}100%{opacity:0}}
-.stage .fog{position:absolute;width:var(--w);height:var(--h);border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,.9) 0,var(--c) 45%,transparent 70%);filter:blur(22px);opacity:0;animation:fog var(--t) cubic-bezier(.25,.6,.3,1) forwards}
-.stage .fog.l{left:calc(var(--w) * -.6)}.stage .fog.r{right:calc(var(--w) * -.6)}
-@keyframes fog{0%{opacity:0;transform:translateX(0) scale(.7)}30%{opacity:.85}70%{opacity:.7}100%{opacity:0;transform:translate(var(--x),-5vh) scale(1.25)}}
-@media (hover:hover) and (pointer:fine){html,a,button,summary,label,input,.wave{cursor:url(../assets/img/cursor-yad-2.png) 11 6,auto;cursor:-webkit-image-set(url(../assets/img/cursor-yad-2.png) 1x,url(../assets/img/cursor-yad-2@2x.png) 2x) 11 6,auto}input{cursor:text}}
+.stage .jet{position:absolute;bottom:-6vh;width:var(--w);height:var(--w);margin-left:calc(var(--w) / -2);border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.95) 0,rgba(236,232,240,.75) 30%,var(--c) 52%,transparent 70%);filter:blur(9px);opacity:0;animation:jet var(--t) cubic-bezier(.2,.65,.35,1) forwards}
+@keyframes jet{0%{opacity:0;transform:translate(0,0) scale(.35)}8%{opacity:.95}55%{opacity:.75}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s))}}
+@media (hover:hover) and (pointer:fine){*,*::before,*::after{cursor:url(../assets/img/cursor-yad-2.png) 11 6,auto!important;cursor:-webkit-image-set(url(../assets/img/cursor-yad-2.png) 1x,url(../assets/img/cursor-yad-2@2x.png) 2x) 11 6,auto!important}}
 
 /* אודות */
 .intro{padding:calc(158 * var(--u)) 0 calc(73 * var(--u));overflow:hidden}
