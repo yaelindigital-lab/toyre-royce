@@ -250,9 +250,17 @@
 
 <div class="vmodal" hidden><button class="vclose" type="button" aria-label="סגירה">×</button><video controls playsinline></video></div>
 
-<button class="snd" type="button" aria-label="השמעת ניגון הכנסת ספר תורה" aria-pressed="false"><span class="smoke" aria-hidden="true"></span><img src="assets/img/ic-circle-sound.svg" alt=""><img class="ic" src="assets/img/ic-sound.svg" alt=""></button>
-<div class="smoke-screen" aria-hidden="true"></div>
-<audio class="snd-audio" src="assets/audio/hachnasat-sefer-torah.mp3" preload="none"></audio>
+<div class="snd-wrap">
+  <div class="snd-menu" role="menu" aria-label="בחירת ניגון" hidden>
+    <span class="snd-ttl">בחרו ניגון</span>
+    <button type="button" role="menuitem" data-src="assets/audio/hasidi.mp3">חסידי</button>
+    <button type="button" role="menuitem" data-src="assets/audio/litai.mp3">ליטאי</button>
+    <button type="button" role="menuitem" data-src="assets/audio/sfaradi.mp3">ספרדי</button>
+  </div>
+  <button class="snd" type="button" aria-label="השמעת ניגון הכנסת ספר תורה" aria-haspopup="menu" aria-expanded="false" aria-pressed="false"><img src="assets/img/ic-circle-sound.svg" alt=""><img class="ic" src="assets/img/ic-sound.svg" alt=""></button>
+</div>
+<div class="stage" aria-hidden="true"></div>
+<audio class="snd-audio" preload="none"></audio>
 
 <script src="js/main.js"></script>
 </body>

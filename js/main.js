@@ -83,41 +83,43 @@
   loop();
 
   // כפתור צליל בהירו
-  // כפתור צליל צף – ניגון הכנסת ספר תורה ופולסים של עשן
-  const snd = $('.snd'), sndA = $('.snd-audio'), smoke = $('.smoke'), screenSmoke = $('.smoke-screen');
-  let smokeTimer;
-  const puff = () => {
-    for (let i = 0; i < 3; i++) {
-      const s = document.createElement('i');
-      s.style.cssText = `--x:${Math.round(-70 + Math.random() * 90)}px;--y:${Math.round(90 + Math.random() * 160)}px;--s:${(2 + Math.random() * 1.6).toFixed(2)};--t:${(2.2 + Math.random()).toFixed(2)}s;animation-delay:${i * 140}ms`;
-      s.addEventListener('animationend', () => s.remove());
-      smoke.appendChild(s);
-    }
-    // סילוני עשן צרים משני צידי המסך, כמו בהופעה
-    ['l', 'r'].forEach(side => {
-      for (let i = 0; i < 2; i++) {
-        const c = document.createElement('i');
-        const dir = side === 'l' ? 1 : -1;
-        c.className = side;
-        c.style.cssText = `--p:${(3 + i * 7 + Math.random() * 2).toFixed(1)}vw;--w:${Math.round(5 + Math.random() * 2)}vw;--h:${Math.round(55 + Math.random() * 20)}vh;--r:${(dir * (4 + Math.random() * 5)).toFixed(1)}deg;--t:1.1s;animation-delay:${i * 90}ms`;
-        c.addEventListener('animationend', () => c.remove());
-        screenSmoke.appendChild(c);
+  // כפתור צליל צף – בחירת ניגון ועשן במה צבעוני
+  const snd = $('.snd'), menu = $('.snd-menu'), sndA = $('.snd-audio'), stage = $('.stage');
+  const opts = $$('button', menu);
+  const COLORS = ['rgba(150,90,255,.55)', 'rgba(60,140,255,.5)', 'rgba(255,80,170,.5)', 'rgba(255,180,70,.5)'];
+  const add = (cls, css) => {
+    const el = document.createElement('i');
+    el.className = cls; el.style.cssText = css;
+    el.addEventListener('animationend', () => el.remove());
+    stage.appendChild(el);
+  };
+  const fogUp = () => {
+    ['l', 'r'].forEach((side, si) => {
+      const dir = side === 'l' ? 1 : -1;
+      add(`beam ${side}`, `--c:${COLORS[(si * 2) % 4]}`);
+      for (let i = 0; i < 4; i++) {
+        add(`fog ${side}`, `--c:${COLORS[(i + si) % 4]};--w:${Math.round(40 + Math.random() * 20)}vw;--h:${Math.round(22 + Math.random() * 12)}vh;--x:${Math.round(dir * (22 + Math.random() * 18))}vw;--t:${(3 + Math.random() * .6).toFixed(2)}s;animation-delay:${i * 160}ms;bottom:${-9 + i * 3}vh`);
       }
     });
   };
-  const smokeFor = bursts => {
-    clearInterval(smokeTimer); puff();
-    let n = 1;
-    smokeTimer = setInterval(() => { puff(); if (++n >= bursts) clearInterval(smokeTimer); }, 450);
+  const openMenu = on => { menu.hidden = !on; snd.setAttribute('aria-expanded', on); };
+  const sync = () => {
+    const playing = !sndA.paused;
+    snd.setAttribute('aria-pressed', playing);
+    opts.forEach(b => b.classList.toggle('on', playing && sndA.src.endsWith(b.dataset.src)));
   };
-  const setSnd = on => snd.setAttribute('aria-pressed', on);
-  snd.addEventListener('click', () => {
-    if (sndA.paused) {
-      setSnd(true); smokeFor(5);
-      sndA.play().catch(() => setTimeout(() => setSnd(false), 3000));
-    } else { sndA.pause(); setSnd(false); clearInterval(smokeTimer); }
-  });
-  sndA.addEventListener('ended', () => { sndA.currentTime = 0; setSnd(false); });
+  const stopCards = () => $$('.mcard').forEach(c => { $('audio', c).pause(); $('.play', c).classList.remove('on'); });
+  snd.addEventListener('click', e => { e.stopPropagation(); openMenu(menu.hidden); });
+  opts.forEach(b => b.addEventListener('click', () => {
+    if (!sndA.paused && sndA.src.endsWith(b.dataset.src)) { sndA.pause(); openMenu(false); return; }
+    stopCards();
+    sndA.src = b.dataset.src;
+    sndA.play().catch(() => {});
+    fogUp(); openMenu(false);
+  }));
+  ['play', 'pause', 'ended'].forEach(ev => sndA.addEventListener(ev, sync));
+  document.addEventListener('click', e => !menu.hidden && !menu.contains(e.target) && openMenu(false));
+  document.addEventListener('keydown', e => e.key === 'Escape' && openMenu(false));
 
   // נגני אודיו
   const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00';
@@ -143,6 +145,7 @@
     btn.addEventListener('click', () => {
       if (a.paused) {
         cards.forEach(c => { const o = $('audio', c); if (o !== a) { o.pause(); $('.play', c).classList.remove('on'); } });
+        sndA.pause();
         a.play().then(() => btn.classList.add('on')).catch(() => {});
       } else { a.pause(); btn.classList.remove('on'); }
     });
