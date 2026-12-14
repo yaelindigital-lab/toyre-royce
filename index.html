@@ -402,14 +402,14 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
       <div class="spec-media">
         <div class="spec-frame"></div>
         <div class="spec-box">
-          <video class="stv" id="stv-f" src="assets/v2/453480132332.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-          <video class="stv" id="stv2-f" src="assets/v2/d7555d4a5c20.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-          <video class="stv" id="stv2-r" src="assets/v2/c55a8ddcfddf.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-          <video class="stv" id="stv3-f" src="assets/v2/a3c389495159.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-          <video class="stv" id="stv3-r" src="assets/v2/bbcae3ef85ff.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-          <video class="stv" id="stv4-f" src="assets/v2/3814a7558e3e.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-          <video class="stv" id="stv4-r" src="assets/v2/03b110a49642.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-          <video class="stv" id="stv-r" src="assets/v2/22f183292060.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="stv" id="stv-f" src="assets/v2/453480132332-i.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="stv" id="stv2-f" src="assets/v2/d7555d4a5c20-i.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="stv" id="stv2-r" src="assets/v2/c55a8ddcfddf-i.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="stv" id="stv3-f" src="assets/v2/a3c389495159-i.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="stv" id="stv3-r" src="assets/v2/bbcae3ef85ff-i.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="stv" id="stv4-f" src="assets/v2/3814a7558e3e-i.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="stv" id="stv4-r" src="assets/v2/03b110a49642-i.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          <video class="stv" id="stv-r" src="assets/v2/22f183292060-i.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
           <img class="on" src="assets/v2/2dfd49911cb8.jpg" alt="">
           <img src="assets/v2/370916377389.jpg" alt="">
           <img src="assets/v2/610e79dd1080.jpg" alt="">
@@ -761,15 +761,17 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
       const idx = v => S.reduce((b, s, i) => Math.abs(s - v) < Math.abs(S[b] - v) ? i : b, 0);
       const i0 = S ? idx(y0) : -1, i1 = S ? idx(y) : -1;
       const cand = S && Math.abs(S[i0] - y0) < 80 ? TRANS[`${i0}-${i1}`] : null;
-      const tv = cand && cand.readyState >= 2 ? cand : null;
-      const T = tv ? 1100 : 750;
-      if (tv) { tv.currentTime = 0; tv.playbackRate = Math.min(16, (tv.duration || 4.04) / (T / 1000)); tv.classList.add('tron'); tv.play().catch(() => {}); }
+      const tv = cand && cand.duration ? cand : null;
+      const T = tv ? 1400 : 750;
+      // סרטון המעבר נסרק פריים־פריים יחד עם הגלילה (קידוד all-intra), בלי תלות במהירות ניגון
+      if (tv) { tv.pause(); tv.currentTime = 0; tv.classList.add('tron'); }
       document.documentElement.style.scrollBehavior = 'auto';
       const f = now => {
         const k = Math.min(1, (now - t0) / T);
         scrollTo(0, y0 + (y - y0) * ease(k));
+        if (tv && !tv.seeking) tv.currentTime = ease(k) * (tv.duration - .05);
         if (k < 1) requestAnimationFrame(f);
-        else { scrollTo(0, y); if (tv) { tv.pause(); tv.classList.remove('tron'); } document.documentElement.style.scrollBehavior = ''; busy = false; quiet = performance.now() + 250; }
+        else { scrollTo(0, y); if (tv) tv.classList.remove('tron'); document.documentElement.style.scrollBehavior = ''; busy = false; quiet = performance.now() + 250; }
       };
       requestAnimationFrame(f);
     };
