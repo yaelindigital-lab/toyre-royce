@@ -733,6 +733,13 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
   };
 
 
+  $$('.stv, .hero-trans').forEach(v => {
+    fetch(v.getAttribute('src')).then(r => r.ok ? r.blob() : null).then(b => {
+      if (b) { v.src = URL.createObjectURL(b); v.load(); }
+    }).catch(() => {});
+  });
+  addEventListener('touchstart', () => $$('.stv, .hero-trans').forEach(v => v.play().then(() => { v.pause(); v.currentTime = 0; }).catch(() => {})), { once: true, passive: true });
+
   // נעילה: הירו 2 > אודות > 5 פריטי המפרט > המוזיקה, בלי גלילה חופשית ביניהם
   const specSnap = (() => {
     const its = $$('.spec-item'), intro = $('.intro'), music = $('.music'), hdrEl = $('.hdr');
@@ -746,12 +753,15 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
       const c = its.map(it => { const r = it.getBoundingClientRect(); return Math.round(scrollY + r.top + r.height / 2 - ref); });
       return [vh(), topOf(intro), ...c, topOf(music)];
     };
-    const stf = $('#stv-f'), str = $('#stv-r'), stf2 = $('#stv2-f'), str2 = $('#stv2-r'), stf3 = $('#stv3-f'), str3 = $('#stv3-r'), stf4 = $('#stv4-f'), str4 = $('#stv4-r');
+    const TRANS = { '2-3': $('#stv-f'), '3-2': $('#stv-r'), '3-4': $('#stv2-f'), '4-3': $('#stv2-r'), '4-5': $('#stv3-f'), '5-4': $('#stv3-r'), '5-6': $('#stv4-f'), '6-5': $('#stv4-r') };
     const go = (y, S) => {
       busy = true;
       const y0 = scrollY, t0 = performance.now();
-      const near = (a, b) => Math.abs(a - b) < 8;
-      const tv = !S ? null : near(y0, S[2]) && near(y, S[3]) ? stf : near(y0, S[3]) && near(y, S[2]) ? str : near(y0, S[3]) && near(y, S[4]) ? stf2 : near(y0, S[4]) && near(y, S[3]) ? str2 : near(y0, S[4]) && near(y, S[5]) ? stf3 : near(y0, S[5]) && near(y, S[4]) ? str3 : near(y0, S[5]) && near(y, S[6]) ? stf4 : near(y0, S[6]) && near(y, S[5]) ? str4 : null;
+      // בחירת סרטון המעבר לפי מספר העצירה הקרובה, לא לפי פיקסלים מדויקים
+      const idx = v => S.reduce((b, s, i) => Math.abs(s - v) < Math.abs(S[b] - v) ? i : b, 0);
+      const i0 = S ? idx(y0) : -1, i1 = S ? idx(y) : -1;
+      const cand = S && Math.abs(S[i0] - y0) < 80 ? TRANS[`${i0}-${i1}`] : null;
+      const tv = cand && cand.readyState >= 2 ? cand : null;
       const T = tv ? 1100 : 750;
       if (tv) { tv.currentTime = 0; tv.playbackRate = Math.min(16, (tv.duration || 4.04) / (T / 1000)); tv.classList.add('tron'); tv.play().catch(() => {}); }
       document.documentElement.style.scrollBehavior = 'auto';
