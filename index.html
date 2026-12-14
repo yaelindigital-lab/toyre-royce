@@ -688,7 +688,10 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
       if (y >= H - 2) { if (dir < 0 && y <= H + 40) { e.preventDefault(); go(0); } return; }
       e.preventDefault(); step(dir);
     };
-    addEventListener('wheel', e => { if (Math.abs(e.deltaY) < 4) return; handle(e.deltaY > 0 ? 1 : -1, e); }, { passive: false });
+    addEventListener('wheel', e => {
+      if (Math.abs(e.deltaY) < 4) { if (scrollY < vh() - 2) e.preventDefault(); return; }
+      handle(e.deltaY > 0 ? 1 : -1, e);
+    }, { passive: false });
     let ty = null;
     addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
     addEventListener('touchmove', e => {
@@ -760,7 +763,7 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
       // בחירת סרטון המעבר לפי מספר העצירה הקרובה, לא לפי פיקסלים מדויקים
       const idx = v => S.reduce((b, s, i) => Math.abs(s - v) < Math.abs(S[b] - v) ? i : b, 0);
       const i0 = S ? idx(y0) : -1, i1 = S ? idx(y) : -1;
-      const cand = S && Math.abs(S[i0] - y0) < 80 ? TRANS[`${i0}-${i1}`] : null;
+      const cand = S ? TRANS[`${i0}-${i1}`] : null;
       const tv = cand && cand.duration ? cand : null;
       const T = tv ? 1400 : 750;
       // סרטון המעבר נסרק פריים־פריים יחד עם הגלילה (קידוד all-intra), בלי תלות במהירות ניגון
@@ -790,7 +793,14 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
         go([...S].reverse().find(v => v < y - 2), S);
       }
     };
-    addEventListener('wheel', e => { if (Math.abs(e.deltaY) < 4) return; handle(e.deltaY > 0 ? 1 : -1, e); }, { passive: false });
+    addEventListener('wheel', e => {
+      if (Math.abs(e.deltaY) < 4) {
+        const S = stops(), y = scrollY, last = S[S.length - 1];
+        if (inZone(S, y) && !(e.deltaY > 0 && y >= last - 2) && !(e.deltaY < 0 && y <= S[0] + 40)) e.preventDefault();
+        return;
+      }
+      handle(e.deltaY > 0 ? 1 : -1, e);
+    }, { passive: false });
     let ty = null;
     addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
     addEventListener('touchmove', e => {
