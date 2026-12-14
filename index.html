@@ -719,7 +719,8 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
     else for (let i = 0; i < c.length - 1; i++) {
       if (ref >= c[i] && ref < c[i + 1]) { p = i + (ref - c[i]) / (c[i + 1] - c[i]); break; }
     }
-    const seg = Math.min(Math.floor(p), vids.length - 1);
+    // תמונות סטטיות: עיגול לפריט הקרוב, כדי שבנקודת עצירה תוצג תמונת הסיום של המעבר ולא של ההתחלה
+    const seg = Math.min(Math.round(p), vids.length - 1);
     const t = p >= vids.length ? 1 : clamp((p - seg - .2) / .6);
     if (seg !== active) {
       vids[active].v.classList.remove('on');
