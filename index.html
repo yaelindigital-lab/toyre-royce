@@ -31,10 +31,11 @@ section{position:relative}
 
 /* טיפוגרפיה */
 .h70,.h40,.hero h1,.hero h2,.mcard h4{font-family:"Shaharit","Talent",sans-serif;font-weight:400;line-height:1}
-.h70{font-size:max(30px,calc(70 * var(--u)));color:var(--ink);text-align:center}
+.h70{font-size:max(36px,calc(70 * var(--u)));color:var(--ink);text-align:center}
 .h70.light{color:#fff}.h70.navy{color:var(--navy)}.h70.cream{color:#fff6e6}
-.h40{font-size:max(22px,calc(40 * var(--u)));color:#fff}
-.h40.dark{color:var(--ink);text-align:center}
+.h40{font-size:max(30px,calc(40 * var(--u)));color:#fff}
+.h40.dark{color:var(--ink);text-align:center;font-size:max(34px,calc(56 * var(--u)))}
+.music-p+.dia{margin-top:calc(110 * var(--u))}
 .t25{font-size:max(16px,calc(25 * var(--u)));line-height:1.49;text-align:center}
 .t22{font-size:max(15px,calc(22 * var(--u)));line-height:1.92;color:#fff}
 .t25 p+p,.t22 p+p{margin-top:1.49em}
@@ -266,6 +267,17 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
 .vclose{position:absolute;top:16px;left:20px;font-size:40px;color:#fff;line-height:1}
 
 /* מובייל */
+.clip{padding:calc(40 * var(--u)) 0 calc(140 * var(--u));text-align:center}
+.clip-frame{position:relative;display:block;width:min(calc(1100 * var(--u)),calc(100vw - 32px));aspect-ratio:16/9;margin:calc(54 * var(--u)) auto 0;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(16,32,36,.25)}
+.clip-frame>img,.clip-frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;transition:transform 1.2s var(--ease)}
+.clip-frame:hover>img{transform:scale(1.03)}
+.clip-frame .tplay{top:50%;transform:translate(-50%,-50%)}
+.ftr{background:#0b1719;color:#fff6e6;padding:calc(40 * var(--u)) 16px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.socials{display:flex;gap:18px}
+.soc{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(246,212,142,.45);color:var(--gold);transition:background .3s,color .3s,transform .3s}
+.soc svg{width:24px;height:24px}
+.soc:hover{background:var(--gold);color:var(--navy);transform:translateY(-3px)}
+.ftr-c{font-size:14px;opacity:.55}
 @media (max-width:900px){
   :root{--hdr:64px}
   .hdr-nav{display:none}
@@ -332,9 +344,14 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
   .snd-wrap{right:14px;bottom:18px}
   .snd{min-width:38px;min-height:36px}
   .contact .l2{gap:10px}
-  .h70{font-size:44px}
+  .clip{padding:56px 0 64px}
+  .clip-frame{margin-top:28px}
+  .ftr{padding:28px 16px 32px}
+  .h70{font-size:46px}
   .h40{font-size:32px}
   .spec-item .h40{font-size:40px}
+  .h40.dark{font-size:40px;padding:0 16px}
+  .music-p+.dia{margin-top:64px}
   .spec-media::before{content:"";position:absolute;left:-16px;right:-16px;top:-14px;bottom:-30px;background:linear-gradient(to bottom,var(--navy) calc(100% - 30px),rgba(16,32,36,0));z-index:-1}
   .script{font-size:32px}
   .t25{font-size:19px;line-height:1.55}
@@ -595,6 +612,16 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
     </div>
   </section>
 
+  <!-- הקליפ -->
+  <section class="clip" id="clip">
+    <i class="dia rv"></i>
+    <h2 class="h70 rv">הקליפ של תורה רויס</h2>
+    <button class="clip-frame rv" data-d="1" type="button" data-yt="U1LpStyP-IY" aria-label="ניגון הקליפ של תורה רויס">
+      <img src="https://i.ytimg.com/vi/U1LpStyP-IY/maxresdefault.jpg" alt="" loading="lazy">
+      <span class="tplay"><img src="assets/v2/32cc8537b1cf.svg" alt=""><img class="tri" src="assets/v2/0517a71828c2.svg" alt=""></span>
+    </button>
+  </section>
+
   <!-- צור קשר -->
   <section class="contact" id="contact">
     <div class="contact-bg" aria-hidden="true"></div>
@@ -613,6 +640,16 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
     </div>
   </section>
 </main>
+
+<footer class="ftr">
+  <nav class="socials" aria-label="רשתות חברתיות">
+      <a class="soc soc-yt" href="https://www.youtube.com/watch?v=U1LpStyP-IY" target="_blank" rel="noopener" aria-label="יוטיוב"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+      <a class="soc soc-fb" href="#" aria-label="פייסבוק"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z" fill="currentColor"/></svg></a>
+      <a class="soc soc-ig" href="#" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a>
+      <a class="soc soc-wa" href="https://wa.me/97289919902?text=%D7%A6%D7%A8%D7%A4%D7%95%20%D7%90%D7%95%D7%AA%D7%99%20%D7%9C%D7%A6%D7%A4%D7%99%D7%94%20%D7%91%D7%A1%D7%98%D7%98%D7%95%D7%A1%2C%20%D7%94%D7%A9%D7%9D%20%D7%A9%D7%9C%D7%99%20%D7%94%D7%95%D7%90-" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 7.9c-.3 0-.7.1-.9.5-.3.4-.8 1-.8 2.2 0 1.3.9 2.6 1.1 2.8.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.3 0-.4.1-.5l.4-.5.3-.4v-.4l-.7-1.8c-.2-.5-.4-.4-.6-.4z" fill="currentColor"/></svg></a>
+  </nav>
+  <p class="ftr-c">© תורה רויס</p>
+</footer>
 
 <div class="vmodal" hidden><button class="vclose" type="button" aria-label="סגירה">×</button><video controls playsinline></video></div>
 
@@ -963,6 +1000,15 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
     const body = `שם: ${f.get('name')}\nתאריך האירוע: ${f.get('date')}\nטלפון: ${f.get('phone')}\nמייל: ${f.get('email')}`;
     location.href = `mailto:toyre.royce@gmail.com?subject=${encodeURIComponent('הזמנת אירוע – תורה רויס')}&body=${encodeURIComponent(body)}`;
   });
+
+  const clipBtn = $('.clip-frame');
+  clipBtn.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${clipBtn.dataset.yt}?autoplay=1&rel=0`;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true; f.title = 'הקליפ של תורה רויס';
+    clipBtn.replaceChildren(f);
+  }, { once: true });
 
   // טקסטי ההירו נכנסים מחדש בכל פעם שהמסך שלהם בתצוגה
   const heroIo = new IntersectionObserver(es => es.forEach(e => {
