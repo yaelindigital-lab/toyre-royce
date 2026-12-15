@@ -371,6 +371,17 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
   .pt span{font-size:11.5px}
   .ring-c .h70{font-size:18px}
   .ring-c .t25{font-size:11px}
+  .ring-sec{height:calc(100vh + 8 * 48vh);overflow:clip;padding-top:0}
+  .ring{--cw:80vw;position:sticky;top:calc(var(--hdr) + (100vh - var(--hdr) - 80vw) / 2 + 56px);margin:0 auto}
+  .ring-c{inset:auto -10vw calc(100% + 22px);padding:0;justify-content:flex-end}
+  .ring-c .h70{font-size:30px;line-height:1.1}
+  .ring-c .t25{font-size:16px;line-height:1.4;margin-top:8px}
+  .pt.r span,.pt.l span{left:calc(cos(var(--a)) * var(--cw) / -2);right:auto;top:calc(sin(var(--a)) * var(--cw) / -2);width:calc(var(--cw) * .62);max-width:none;white-space:normal;text-align:center;font-size:23px;line-height:1.35;color:var(--ink);transition:opacity .6s var(--ease),transform .7s var(--ease),filter .6s var(--ease)}
+  .pt.r span,.pt.l span{transform:translate(-50%,-50%) translateY(16px)}
+  .pt.r.on span,.pt.l.on span{opacity:0;filter:blur(6px)}
+  .pt.r.cur span,.pt.l.cur span{opacity:1;filter:none;transform:translate(-50%,-50%)}
+  .pt.cur i{transform:translate(-50%,-50%) rotate(45deg) scale(1.5)}
+  .pt i{width:calc(max(var(--s),40) * .7071 * var(--k))}
 }
 @media (hover:hover) and (pointer:fine){*,*::before,*::after{cursor:url(assets/img/cursor-yad-2.png) 11 6,auto!important;cursor:-webkit-image-set(url(assets/img/cursor-yad-2.png) 1x,url(assets/img/cursor-yad-2@2x.png) 2x) 11 6,auto!important}}
 @media (prefers-reduced-motion:reduce){
@@ -892,6 +903,15 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
   const ringIo = new IntersectionObserver(([e]) => e.isIntersecting && ring.classList.add('in'), { threshold: .2 });
   ringIo.observe(ring);
   const ringTick = () => {
+    if (innerWidth <= 900) {
+      // מובייל: התקדמות בתוך האזור הננעץ קובעת איזה טקסט מוצג
+      const s = ring.parentElement.getBoundingClientRect();
+      const p = clamp(-s.top / Math.max(1, s.height - vh()));
+      const a = Math.min(pts.length - 1, Math.floor(p * pts.length));
+      pts.forEach((pt, i) => { pt.classList.toggle('on', i <= a); pt.classList.toggle('cur', i === a); });
+      return;
+    }
+    pts.forEach(pt => pt.classList.remove('cur'));
     const r = ring.getBoundingClientRect();
     const p = clamp((vh() * .85 - r.top) / (r.height * .75));
     pts.forEach((pt, i) => pt.classList.toggle('on', p > (i + 1) / (pts.length + 1)));
