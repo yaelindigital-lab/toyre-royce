@@ -332,6 +332,26 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
   .snd-wrap{right:14px;bottom:18px}
   .snd{min-width:38px;min-height:36px}
   .contact .l2{gap:10px}
+  .h70{font-size:44px}
+  .h40{font-size:32px}
+  .script{font-size:32px}
+  .t25{font-size:19px;line-height:1.55}
+  .t22{font-size:19px;line-height:1.7}
+  .hero-t1 .ln{font-size:32px}
+  .hero-t1 .big{font-size:60px}
+  .hero-t2 .ln{font-size:32px;line-height:1.15}
+  .mcard h4{font-size:40px}
+  .time{font-size:12px}
+  .faq-list details{font-size:19px}
+  .cform span{font-size:16px}
+  .cform input{font-size:18px}
+  .cinfo span{font-size:17px}
+  .cinfo b{font-size:19px}
+  .contact .h70{font-size:38px}
+  .hdr-cta{font-size:16px}
+  .pt span{font-size:11.5px}
+  .ring-c .h70{font-size:18px}
+  .ring-c .t25{font-size:11px}
 }
 @media (hover:hover) and (pointer:fine){*,*::before,*::after{cursor:url(assets/img/cursor-yad-2.png) 11 6,auto!important;cursor:-webkit-image-set(url(assets/img/cursor-yad-2.png) 1x,url(assets/img/cursor-yad-2@2x.png) 2x) 11 6,auto!important}}
 @media (prefers-reduced-motion:reduce){
@@ -646,6 +666,7 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
 
 
   // הירו: שני מצבים נעולים (טקסט 1 / טקסט 2), בלי גלילה חופשית ביניהם
+  const hH = () => $$('.hero-pin')[1].offsetTop;
   const heroSnap = (() => {
     let lock = false, until = 0;
     const vf = $('#tr-f'), vr = $('#tr-r');
@@ -670,26 +691,26 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
     };
     const syncHv2 = () => {
       if (lock) return;
-      const y = scrollY, H = vh();
+      const y = scrollY, H = hH();
       if (y >= H - 2 && y < 2 * H - 2) { if (hv2.paused) hv2.play().catch(() => {}); }
       else { if (!hv2.paused) hv2.pause(); if (y < H * .5 && hv2.currentTime > 0) hv2.currentTime = 0; }
     };
     addEventListener('scroll', syncHv2, { passive: true });
     const step = dir => {
-      const H = vh(), y = scrollY;
+      const H = hH(), y = scrollY;
       if (y >= H - 2) return false;
       if (y < 2) { if (dir > 0) go(H); return dir > 0; }
       go(dir > 0 ? H : 0);
       return true;
     };
     const handle = (dir, e) => {
-      if (performance.now() < until) { if (scrollY < vh() + 40) e.preventDefault(); return; }
-      const H = vh(), y = scrollY;
+      if (performance.now() < until) { if (scrollY < hH() + 40) e.preventDefault(); return; }
+      const H = hH(), y = scrollY;
       if (y >= H - 2) { if (dir < 0 && y <= H + 40) { e.preventDefault(); go(0); } return; }
       e.preventDefault(); step(dir);
     };
     addEventListener('wheel', e => {
-      if (Math.abs(e.deltaY) < 4) { if (scrollY < vh() - 2) e.preventDefault(); return; }
+      if (Math.abs(e.deltaY) < 4) { if (scrollY < hH() - 2) e.preventDefault(); return; }
       handle(e.deltaY > 0 ? 1 : -1, e);
     }, { passive: false });
     let ty = null;
@@ -697,7 +718,7 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
     addEventListener('touchmove', e => {
       if (ty === null) return;
       const d = ty - e.touches[0].clientY;
-      if (scrollY < vh() - 2 || (scrollY <= vh() + 40 && d < 0)) {
+      if (scrollY < hH() - 2 || (scrollY <= hH() + 40 && d < 0)) {
         e.preventDefault();
         if (Math.abs(d) > 30) { ty = null; handle(d > 0 ? 1 : -1, e); }
       }
@@ -754,7 +775,7 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
       const mb = 64 + 10 - 16 + (innerWidth - 32) * 592 / 624;
       const ref = m ? mb + (vh() - mb) / 2 : vh() / 2;
       const c = its.map(it => { const r = it.getBoundingClientRect(); return Math.round(scrollY + r.top + r.height / 2 - ref); });
-      return [vh(), topOf(intro), ...c, topOf(music)];
+      return [hH(), topOf(intro), ...c, topOf(music)];
     };
     const TRANS = { '2-3': $('#stv-f'), '3-2': $('#stv-r'), '3-4': $('#stv2-f'), '4-3': $('#stv2-r'), '4-5': $('#stv3-f'), '5-4': $('#stv3-r'), '5-6': $('#stv4-f'), '6-5': $('#stv4-r') };
     const go = (y, S) => {
