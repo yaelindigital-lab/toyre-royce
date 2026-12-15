@@ -131,7 +131,7 @@ section{position:relative}
 .spec-box .stv{z-index:5;opacity:0;visibility:hidden}.spec-box .stv.tron{opacity:1;visibility:visible}
 .spec-item{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:calc(40 * var(--u)) 0}
 .spec-item:first-child{min-height:calc(100vh - 100px)}
-.spec-item .h40{margin:calc(12 * var(--u)) 0 calc(31 * var(--u))}
+.spec-item .h40{margin:calc(12 * var(--u)) 0 calc(31 * var(--u));font-size:max(26px,calc(56 * var(--u)))}
 .spec-item .t22{width:calc(var(--w,642) * var(--u))}
 
 /* מוזיקה */
@@ -323,7 +323,7 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
   .cform{grid-template-columns:1fr;row-gap:22px;margin:36px 0 0}
   .cinfo{flex-direction:column;gap:22px;margin:36px 0 0}
   /* כל פריט במפרט ממלא בדיוק את השטח שמתחת לתיבת הווידאו, והטקסט ממורכז בו */
-  .spec-item,.spec-item:first-child{min-height:calc(100vh - 58px - (100vw - 32px) * 592 / 624);justify-content:center;padding:18px 22px}
+  .spec-item,.spec-item:first-child{min-height:calc(100vh - 74px - (100vw - 32px) * 592 / 624 - 64px);justify-content:flex-start;padding:0 22px 64px}
   .spec-item .h40{margin:6px 0 10px}
   .ring-sec{padding-top:30px}
   .ring{--cw:50vw;margin-top:46px}
@@ -334,6 +334,8 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
   .contact .l2{gap:10px}
   .h70{font-size:44px}
   .h40{font-size:32px}
+  .spec-item .h40{font-size:40px}
+  .spec-media::before{content:"";position:absolute;left:-16px;right:-16px;top:-14px;bottom:-30px;background:linear-gradient(to bottom,var(--navy) calc(100% - 30px),rgba(16,32,36,0));z-index:-1}
   .script{font-size:32px}
   .t25{font-size:19px;line-height:1.55}
   .t22{font-size:19px;line-height:1.7}
@@ -734,10 +736,12 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
   const vids = $$('.spec-box > :not(.stv)').map(el => el.tagName === 'VIDEO' ? scrubber(el) : { v: el, target: 0, cur: 0 });
   const items = $$('.spec-item');
   let active = 0;
+  const SPEC_GAP = 64;
+  const boxBottom = () => 74 + (innerWidth - 32) * 592 / 624;
   const specTick = () => {
-    const mb = media.getBoundingClientRect();
-    const ref = innerWidth <= 900 ? mb.bottom + (vh() - mb.bottom) / 2 : vh() / 2;
-    const c = items.map(it => { const r = it.getBoundingClientRect(); return r.top + r.height / 2; });
+    const m = innerWidth <= 900;
+    const ref = m ? boxBottom() + SPEC_GAP : vh() / 2;
+    const c = items.map(it => { const r = (m ? it.firstElementChild : it).getBoundingClientRect(); return m ? r.top : r.top + r.height / 2; });
     let p = 0;
     if (ref >= c[c.length - 1]) p = c.length - 1;
     else for (let i = 0; i < c.length - 1; i++) {
@@ -770,21 +774,30 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
     let busy = false, quiet = 0;
     const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     const topOf = el => Math.round(scrollY + el.getBoundingClientRect().top - hdrEl.offsetHeight);
+    // לכל עצירה נשמר גם לאיזה פריט היא שייכת; פריט ארוך במובייל מקבל עצירה נוספת לקריאת ההמשך
+    let owner = [];
     const stops = () => {
-      const m = innerWidth <= 900;
-      const mb = 64 + 10 - 16 + (innerWidth - 32) * 592 / 624;
-      const ref = m ? mb + (vh() - mb) / 2 : vh() / 2;
-      const c = its.map(it => { const r = it.getBoundingClientRect(); return Math.round(scrollY + r.top + r.height / 2 - ref); });
-      return [hH(), topOf(intro), ...c, topOf(music)];
+      const m = innerWidth <= 900, out = [hH(), topOf(intro)];
+      owner = [-1, -1];
+      its.forEach((it, i) => {
+        if (!m) { const r = it.getBoundingClientRect(); out.push(Math.round(scrollY + r.top + r.height / 2 - vh() / 2)); owner.push(i); return; }
+        const a = it.firstElementChild.getBoundingClientRect(), b = it.lastElementChild.getBoundingClientRect();
+        const y = Math.round(scrollY + a.top - boxBottom() - SPEC_GAP);
+        out.push(y); owner.push(i);
+        const over = Math.round(b.bottom - a.top - (vh() - boxBottom() - SPEC_GAP - 24));
+        if (over > 8) { out.push(y + over); owner.push(i); }
+      });
+      out.push(topOf(music)); owner.push(-1);
+      return out;
     };
-    const TRANS = { '2-3': $('#stv-f'), '3-2': $('#stv-r'), '3-4': $('#stv2-f'), '4-3': $('#stv2-r'), '4-5': $('#stv3-f'), '5-4': $('#stv3-r'), '5-6': $('#stv4-f'), '6-5': $('#stv4-r') };
+    const TRANS = { '0-1': $('#stv-f'), '1-0': $('#stv-r'), '1-2': $('#stv2-f'), '2-1': $('#stv2-r'), '2-3': $('#stv3-f'), '3-2': $('#stv3-r'), '3-4': $('#stv4-f'), '4-3': $('#stv4-r') };
     const go = (y, S) => {
       busy = true;
       const y0 = scrollY, t0 = performance.now();
       // בחירת סרטון המעבר לפי מספר העצירה הקרובה, לא לפי פיקסלים מדויקים
       const idx = v => S.reduce((b, s, i) => Math.abs(s - v) < Math.abs(S[b] - v) ? i : b, 0);
       const i0 = S ? idx(y0) : -1, i1 = S ? idx(y) : -1;
-      const cand = S ? TRANS[`${i0}-${i1}`] : null;
+      const cand = S && owner[i0] >= 0 && owner[i1] >= 0 ? TRANS[`${owner[i0]}-${owner[i1]}`] : null;
       const tv = cand && cand.duration ? cand : null;
       const T = tv ? 1400 : 750;
       // סרטון המעבר נסרק פריים־פריים יחד עם הגלילה (קידוד all-intra), בלי תלות במהירות ניגון
