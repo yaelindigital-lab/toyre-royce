@@ -35,7 +35,7 @@ section{position:relative}
 .h70.light{color:#fff}.h70.navy{color:var(--navy)}.h70.cream{color:#fff6e6}
 .h40{font-size:max(30px,calc(40 * var(--u)));color:#fff}
 .h40.dark{color:var(--ink);text-align:center;font-size:max(34px,calc(56 * var(--u)))}
-.music-p+.dia{margin-top:calc(110 * var(--u))}
+.mcards+.dia{margin-top:calc(110 * var(--u))}
 .t25{font-size:max(16px,calc(25 * var(--u)));line-height:1.49;text-align:center}
 .t22{font-size:max(15px,calc(22 * var(--u)));line-height:1.92;color:#fff}
 .t25 p+p,.t22 p+p{margin-top:1.49em}
@@ -47,8 +47,8 @@ section{position:relative}
 /* אנימציות כניסה */
 .rv{opacity:0;transform:translateY(46px);filter:blur(8px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease),filter 1.3s var(--ease);transition-delay:calc(var(--d,0) * .16s)}
 .rv.in{opacity:1;transform:none;filter:none}
-.h70.rv{transform:translateY(46px) scale(.97);filter:blur(12px);letter-spacing:.06em;transition-property:opacity,transform,filter,letter-spacing;transition-duration:1.6s}
-.h70.rv.in{transform:none;filter:none;letter-spacing:0}
+.h70.rv,.h40.rv{transform:translateY(.45em);filter:blur(10px);letter-spacing:.08em;clip-path:inset(-30% -10% 100% -10%);transition-property:opacity,transform,filter,letter-spacing,clip-path;transition-duration:1.1s,1.5s,1.3s,2s,1.5s}
+.h70.rv.in,.h40.rv.in{transform:none;filter:none;letter-spacing:0;clip-path:inset(-30% -10% -30% -10%)}
 .dia.rv{transform:rotate(45deg) scale(0);filter:none}
 .dia.rv.in{transform:rotate(45deg) scale(1)}
 
@@ -111,6 +111,7 @@ section{position:relative}
 
 /* עשן במה צבעוני */
 .stage{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
+.stage .smoke{position:absolute;inset:0;width:100%;height:100%}
 .stage .jet{position:absolute;bottom:-6vh;width:var(--w);height:var(--w);margin-left:calc(var(--w) / -2);border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.95) 0,rgba(236,232,240,.75) 30%,var(--c) 52%,transparent 70%);filter:blur(9px);opacity:0;animation:jet var(--t) cubic-bezier(.2,.65,.35,1) forwards}
 @keyframes jet{0%{opacity:0;transform:translate(0,0) scale(.35)}8%{opacity:.95}55%{opacity:.75}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s))}}
 
@@ -143,7 +144,7 @@ section{position:relative}
 .music .h70{margin-top:calc(46 * var(--u))}
 .music-p{width:calc(907 * var(--u));margin:calc(28 * var(--u)) auto calc(60 * var(--u))}
 .music .h40{margin-top:calc(18 * var(--u))}
-.music-p2{width:calc(1089 * var(--u));margin:calc(22 * var(--u)) auto 0}
+.music-p2{width:calc(1089 * var(--u));margin:calc(22 * var(--u)) auto calc(130 * var(--u))}
 .mcards{display:flex;justify-content:center;gap:calc(39 * var(--u));margin-top:calc(77 * var(--u))}
 .mcard{position:relative;width:calc(439 * var(--u));height:calc(316 * var(--u));border-radius:calc(6 * var(--u));overflow:hidden;background:linear-gradient(160deg,#1d2a3c,#0b1220);color:#fff;box-shadow:0 18px 40px -22px rgba(16,32,36,.55)}
 .mbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
@@ -240,7 +241,9 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
 
 /* צור קשר */
 .contact{min-height:calc(659 * var(--u));background:var(--navy);overflow:hidden;color:#fff}
-.contact-bg{position:absolute;inset:0;background:linear-gradient(269.92deg,#102024 58.08%,rgba(61,123,138,0) 75.58%),url(assets/v2/bf852209b978.jpg) calc(-18.75vw - 15 * var(--u)) 0/calc(55.15% + 45 * var(--u)) auto no-repeat}
+.contact-bg{position:absolute;inset:0;overflow:hidden}
+.contact-bg .cvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.contact-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#102024 38%,rgba(16,32,36,.78) 55%,rgba(16,32,36,.25) 80%,rgba(16,32,36,.15) 100%),linear-gradient(0deg,rgba(16,32,36,.6),rgba(16,32,36,0) 30%)}
 .contact-in{position:relative;width:calc(1920 * var(--u));margin:0 auto;padding:calc(48 * var(--u)) calc(129 * var(--u)) calc(80 * var(--u)) 0;display:flex;flex-direction:column;align-items:flex-start}
 .contact .h70{text-align:right;white-space:nowrap;line-height:1.12}
 .contact .l2{display:inline-flex;align-items:center;gap:calc(17 * var(--u))}
@@ -328,7 +331,8 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
   .wm-faq{font-size:76px;left:50%;transform:translateX(-50%);bottom:6px}
   .faq-list{width:auto;margin:36px 48px 0 20px;transform:none}
   .faq-list summary::after{right:-30px;width:11px}
-  .contact-bg{background:linear-gradient(0deg,#102024 45%,rgba(16,32,36,.55) 100%),url(assets/v2/bf852209b978.jpg) 72% top/cover no-repeat}
+  .contact-bg::after{background:linear-gradient(0deg,#102024 48%,rgba(16,32,36,.7) 70%,rgba(16,32,36,.2) 100%)}
+  .contact-bg .cvid{height:55%;object-position:50% 50%}
   .contact-in{width:auto;padding:50px 20px 60px;align-items:stretch}
   .contact .h70{white-space:normal;font-size:28px;padding:0}
   .contact .l2{padding-right:0}
@@ -351,7 +355,8 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
   .h40{font-size:32px}
   .spec-item .h40{font-size:40px}
   .h40.dark{font-size:40px;padding:0 16px}
-  .music-p+.dia{margin-top:64px}
+  .mcards+.dia{margin-top:64px}
+  .music-p2{margin-bottom:70px}
   .spec-media::before{content:"";position:absolute;left:-16px;right:-16px;top:-14px;bottom:-30px;background:linear-gradient(to bottom,var(--navy) calc(100% - 30px),rgba(16,32,36,0));z-index:-1}
   .script{font-size:32px}
   .t25{font-size:19px;line-height:1.55}
@@ -430,7 +435,7 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
         <span class="ln">זו לא משאית עם קישוטים ותאורה,</span>
         <span class="ln">זו יצירת אומנות מדהימה שנוצרה במיוחד</span>
         <span class="ln">עבור אירועי הכנסות ספרי תורה</span>
-        <span class="ln">לכבודה של תורה</span>
+        <span class="ln">לכבודה של תורה.</span>
       </h2>
     </div>
   </section>
@@ -510,9 +515,6 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
     <i class="dia rv"></i>
     <h2 class="h70 rv">החוויה המוזיקלית באירוע</h2>
     <p class="t25 music-p rv" data-d="1">הפלייליסט המוזיקלי הוא המנוע של אירועי הכנסות ספרי התורה, ניתן לקבוע כי בסופו של דבר הוא הגורם והמניע את התהלוכה בפועל, אנחנו ב'תורה רויס' לא התפשרנו, ולצורך הפרויקט האגדי <b>הופקה מוזיקה בלעדית ואיכותית שטרם נשמעה כמותה בעולם</b>, על מלאכת הקודש הופקד לנהל לנצח ולעבד, הקלידן המשובח והנודע <b>מוישי מנדלסון</b>, אשר בכישרונו הייחודי והנדיר, הפיק פלייליסט מותאם וייחודי לתהלוכות ספרי תורה, אשר נבחר בקפידה ובטוב טעם בצוותא בעיצה עם גדול הזמר הפס קול הבלתי מעורער <b>אהרלה סמט</b>, וענק הזמר <b>אבי אילסון</b>.</p>
-    <i class="dia rv" data-d="1"></i>
-    <h3 class="h40 dark rv">בחרו את סגנון המוזיקה לאירוע שלכם</h3>
-    <p class="t25 music-p2 rv" data-d="1">אנו בתורה רויס הפקנו עבורכם בהפקה חסרת תקדים, שלש מחרוזות ייעודיות ובלעדיות לתהלוכת הכנסת ספר תורה, על מנת להתאים במיוחד את המוזיקה לסגנון המתאים לכל עדה. לכם, נשאר רק לבחור.</p>
     <div class="mcards">
       <div class="mcard rv" data-d="1">
         <img class="mbg" src="assets/v2/775491afa778.jpg" alt="" loading="lazy">
@@ -533,6 +535,9 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
         <audio src="assets/v2/44679b9c2af1.mp3" preload="metadata"></audio>
       </div>
     </div>
+    <i class="dia rv" data-d="1"></i>
+    <h3 class="h40 dark rv">בחרו את סגנון המוזיקה לאירוע שלכם</h3>
+    <p class="t25 music-p2 rv" data-d="1">אנו בתורה רויס הפקנו עבורכם בהפקה חסרת תקדים, שלש מחרוזות ייעודיות ובלעדיות לתהלוכת הכנסת ספר תורה, על מנת להתאים במיוחד את המוזיקה לסגנון המתאים לכל עדה. לכם, נשאר רק לבחור.</p>
   </section>
 
   <!-- מעטפת מלאה: נקודות סביב העיגול -->
@@ -635,7 +640,7 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
 
   <!-- צור קשר -->
   <section class="contact" id="contact">
-    <div class="contact-bg" aria-hidden="true"></div>
+    <div class="contact-bg" aria-hidden="true"><video class="cvid" data-src="assets/v2/hero2-b-720.mp4" poster="assets/v2/hero2-b.jpg" muted loop playsinline preload="none"></video></div>
     <div class="contact-in">
       <h2 class="h70 cream rv">לאירוע הכנסת ספר תורה<br><span class="l2"><i class="dia"></i>שלא יישכח, צרו קשר</span></h2>
       <form class="cform rv" data-d="1">
@@ -861,12 +866,19 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
       };
       requestAnimationFrame(f);
     };
-    const inZone = (S, y) => y > S[0] + 2 && y < S[S.length - 1] + vh() * .5;
+    const inZone = (S, y) => y > S[0] - 3 && y < S[S.length - 1] + vh() * .5;
+    let prevAbs = 0;
     const handle = (dir, e) => {
+      if (e.defaultPrevented) return;
       const S = stops(), y = scrollY, last = S[S.length - 1];
       if (!inZone(S, y)) return;
       const now = performance.now();
-      if (busy || now < quiet) { if (e.cancelable) e.preventDefault(); if (e.type === 'wheel' && !busy) quiet = now + 250; return; }
+      if (busy) { if (e.cancelable) e.preventDefault(); return; }
+      if (now < quiet) {
+        // אינרציה של טרקפד נבלעת; החלקה חדשה (דלתא שעולה) או גלגלת עכבר עוברות מיד
+        const abs = Math.abs(e.deltaY || 0), fresh = e.type !== 'wheel' || abs > prevAbs + 6 || e.deltaMode === 1 || (abs >= 100 && Number.isInteger(e.deltaY));
+        if (!fresh) { if (e.cancelable) e.preventDefault(); quiet = now + 160; return; }
+      }
       if (dir > 0) {
         if (y >= last - 2) return;
         e.preventDefault(); go(S.find(v => v > y + 2), S);
@@ -877,17 +889,21 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
       }
     };
     addEventListener('wheel', e => {
-      if (Math.abs(e.deltaY) < 4) {
+      const abs = Math.abs(e.deltaY);
+      if (e.defaultPrevented) { prevAbs = abs; return; }
+      if (abs < 4) {
+        prevAbs = abs;
         const S = stops(), y = scrollY, last = S[S.length - 1];
         if (inZone(S, y) && !(e.deltaY > 0 && y >= last - 2) && !(e.deltaY < 0 && y <= S[0] + 40)) e.preventDefault();
         return;
       }
       handle(e.deltaY > 0 ? 1 : -1, e);
+      prevAbs = abs;
     }, { passive: false });
     let ty = null;
     addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
     addEventListener('touchmove', e => {
-      if (ty === null) return;
+      if (ty === null || e.defaultPrevented) return;
       const d = ty - e.touches[0].clientY, S = stops(), y = scrollY, last = S[S.length - 1];
       if (!inZone(S, y) || (y >= last - 2 && d > 0) || (y <= S[0] + 40 && d < 0)) return;
       if (e.cancelable) e.preventDefault();
@@ -937,11 +953,64 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
       add('jet', `left:${x}vw;--c:${color};--w:${(4 + Math.random() * 2).toFixed(1)}vw;--x:${(dir * (4 + Math.random() * 5) + spread).toFixed(1)}vw;--y:${-Math.round(45 + Math.random() * 25)}vh;--s:${(3 + Math.random() * 1.5).toFixed(2)};--t:${(1.3 + Math.random() * .5).toFixed(2)}s;animation-delay:${delay + i * 25}ms`);
     }
   };
+  // ספרייט עשן: הרבה כתמים רכים בתוך עיגול דוהה, כדי שייראה סיבי ולא חלק
+  const puff = rgb => {
+    const s = document.createElement('canvas'); s.width = s.height = 128;
+    const c = s.getContext('2d');
+    for (let i = 0; i < 34; i++) {
+      const x = 64 + (Math.random() - .5) * 70, y = 64 + (Math.random() - .5) * 70, r = 8 + Math.random() * 30;
+      const g = c.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(${rgb},.26)`); g.addColorStop(1, `rgba(${rgb},0)`);
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+    }
+    c.globalCompositeOperation = 'destination-in';
+    const m = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+    m.addColorStop(0, '#000'); m.addColorStop(.55, 'rgba(0,0,0,.75)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = m; c.fillRect(0, 0, 128, 128);
+    return s;
+  };
+  let SP = null;
   const fogUp = () => {
-    [0, 900].forEach((t, b) => {
-      jet(4, 1, COLORS[b % 4], t); jet(13, 1, COLORS[(b + 1) % 4], t + 120);
-      jet(96, -1, COLORS[(b + 2) % 4], t); jet(87, -1, COLORS[(b + 3) % 4], t + 120);
-    });
+    SP = SP || { blue: puff('95,130,255'), violet: puff('160,120,240'), pink: puff('240,110,185'), mist: puff('200,205,228') };
+    const cv = document.createElement('canvas'); cv.className = 'smoke'; stage.appendChild(cv);
+    const W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr;
+    const g = cv.getContext('2d'); g.scale(dpr, dpr);
+    const k = Math.max(.55, Math.min(W, H * 1.4) / 1100);
+    const sides = [{ x: W * .01, dir: 1, c: [SP.blue, SP.violet] }, { x: W * .99, dir: -1, c: [SP.pink, SP.blue] }];
+    const ps = [], t0 = performance.now();
+    const PULSES = [[0, 900], [1250, 2150]];
+    let last = t0, acc = 0;
+    const emit = (s, now) => {
+      const a = s.dir * (.62 + (Math.random() - .5) * .16), v = H * (1.15 + Math.random() * .35);
+      ps.push({ x: s.x + (Math.random() - .5) * 10, y: H + 10, vx: Math.sin(a) * v, vy: -Math.cos(a) * v, b: now, life: 1500 + Math.random() * 800,
+        r0: (10 + Math.random() * 8) * k, r1: (80 + Math.random() * 100) * k, rot: Math.random() * 6.3, vr: (Math.random() - .5) * 1.4,
+        ph: Math.random() * 6.3, spr: s.c[Math.random() < .65 ? 0 : 1] });
+    };
+    const f = now => {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const t = now - t0;
+      if (PULSES.some(([a, b]) => t >= a && t <= b)) {
+        acc += dt * 120;
+        while (acc >= 1) { acc--; sides.forEach(s => emit(s, now)); }
+      }
+      g.clearRect(0, 0, W, H);
+      for (let i = ps.length - 1; i >= 0; i--) {
+        const p = ps[i], age = (now - p.b) / p.life;
+        if (age >= 1) { ps.splice(i, 1); continue; }
+        // מיקום מחושב לפי הגיל (לא לפי פריימים), כך שהתנועה נכונה גם כשהדפדפן מדלג פריימים
+        const s = (now - p.b) / 1000, d = (1 - Math.exp(-2.3 * s)) / 2.3;
+        const x = p.x + p.vx * d + Math.sin(s * 3.2 + p.ph) * 26 * k * s, y = p.y + p.vy * d - 18 * s * s;
+        const r = p.r0 + (p.r1 - p.r0) * (1 - Math.exp(-2.6 * age));
+        const env = Math.min(1, age / .06) * Math.pow(1 - age, 1.4) * .5;
+        g.save(); g.translate(x, y); g.rotate(p.rot + p.vr * s);
+        g.globalAlpha = env * (1 - age * .8); g.drawImage(p.spr, -r, -r, r * 2, r * 2);
+        g.globalAlpha = env * age * .9; g.drawImage(SP.mist, -r, -r, r * 2, r * 2);
+        g.restore();
+      }
+      if (t < PULSES[PULSES.length - 1][1] || ps.length) requestAnimationFrame(f); else cv.remove();
+    };
+    requestAnimationFrame(f);
   };
   const openMenu = on => { menu.hidden = !on; snd.setAttribute('aria-expanded', on); };
   const sync = () => {
@@ -1028,6 +1097,11 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
     f.allowFullscreen = true; f.title = 'הקליפ של תורה רויס';
     clipBtn.replaceChildren(f);
   }, { once: true });
+
+  const cvid = $('.cvid');
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (!cvid.src) cvid.src = cvid.dataset.src; cvid.play().catch(() => {}); } else cvid.pause();
+  }, { rootMargin: '200px 0px' }).observe(cvid);
 
   // טקסטי ההירו נכנסים מחדש בכל פעם שהמסך שלהם בתצוגה
   const heroIo = new IntersectionObserver(es => es.forEach(e => {
