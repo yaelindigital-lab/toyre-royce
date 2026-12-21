@@ -55,7 +55,8 @@ section{position:relative}
 /* כותרת עליונה */
 .hdr{position:fixed;inset:0 0 auto;height:var(--hdr);background:var(--navy);z-index:50}
 .hdr-in{position:relative;width:calc(1920 * var(--u));height:100%;margin:0 auto}
-.hdr-logo{position:absolute;left:50%;top:0;width:calc(84 * var(--u));transform:translateX(-50%)}
+.hdr-logo{position:absolute;left:50%;top:calc(8 * var(--u));width:calc(150 * var(--u));transform:translateX(-50%);transition:width .5s var(--ease),top .5s var(--ease);filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.hdr.small .hdr-logo{width:calc(84 * var(--u));top:0}
 .hdr-logo img{width:100%;height:auto}
 .hdr-nav a{position:absolute;left:calc(var(--x) * var(--u));top:calc(26 * var(--u));width:calc(191 * var(--u));text-align:center;color:var(--cream2);font-size:calc(22 * var(--u));transition:color .3s}
 .hdr-nav a:hover{color:var(--gold)}
@@ -281,7 +282,8 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
 @media (max-width:900px){
   :root{--hdr:64px}
   .hdr-nav{display:none}
-  .hdr-logo{width:56px;top:5px}
+  .hdr-logo{width:96px;top:6px}
+  .hdr.small .hdr-logo{width:56px;top:5px}
   .hdr-cta{left:auto;right:14px;top:14px;width:auto;height:36px;padding:0 16px;border-radius:20px;font-size:15px}
   .hdr-ic{top:13px;width:38px;height:37px}
   .hdr-phone{left:58px}.hdr-wa{left:12px;width:38px;height:37px}
@@ -424,7 +426,7 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
       </h1>
     </div>
     <div class="hero-pin">
-      <video class="hero-vid" src="assets/v2/hero2-720.mp4" poster="assets/v2/9c2890b43311.jpg" muted loop playsinline preload="auto"></video>
+      <video class="hero-vid" src="assets/v2/hero2-b.mp4" data-m="assets/v2/hero2-b-720.mp4" poster="assets/v2/hero2-b.jpg" muted loop playsinline preload="auto"></video>
       <div class="hero-ov ov1"></div>
       <h2 class="hero-t2 seq">
         <span class="ln">זו לא משאית עם קישוטים ותאורה,</span>
@@ -709,6 +711,7 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
 
   // הירו
   const heroVids = $$('.hero-vid'), hv1 = heroVids[0], hv2 = heroVids[1];
+  if (innerWidth <= 900 && hv2.dataset.m) hv2.src = hv2.dataset.m;
   heroVids.forEach(v => { v.muted = true; });
   hv1.play().catch(() => {}); hv2.pause();
   addEventListener('touchstart', () => hv1.play().catch(() => {}), { once: true, passive: true });
@@ -1029,6 +1032,11 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
     f.allowFullscreen = true; f.title = 'הקליפ של תורה רויס';
     clipBtn.replaceChildren(f);
   }, { once: true });
+
+  // הלוגו קטן בגלילה
+  const hdrBar = $('.hdr');
+  const logoSize = () => hdrBar.classList.toggle('small', scrollY > 40);
+  addEventListener('scroll', logoSize, { passive: true }); logoSize();
 
   // טקסטי ההירו נכנסים מחדש בכל פעם שהמסך שלהם בתצוגה
   const heroIo = new IntersectionObserver(es => es.forEach(e => {
