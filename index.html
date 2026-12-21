@@ -55,8 +55,7 @@ section{position:relative}
 /* כותרת עליונה */
 .hdr{position:fixed;inset:0 0 auto;height:var(--hdr);background:var(--navy);z-index:50}
 .hdr-in{position:relative;width:calc(1920 * var(--u));height:100%;margin:0 auto}
-.hdr-logo{position:absolute;left:50%;top:calc(8 * var(--u));width:calc(150 * var(--u));transform:translateX(-50%);transition:width .5s var(--ease),top .5s var(--ease);filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
-.hdr.small .hdr-logo{width:calc(84 * var(--u));top:0}
+.hdr-logo{position:absolute;left:50%;top:calc(8 * var(--u));width:calc(150 * var(--u));transform:translateX(-50%);filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
 .hdr-logo img{width:100%;height:auto}
 .hdr-nav a{position:absolute;left:calc(var(--x) * var(--u));top:calc(26 * var(--u));width:calc(191 * var(--u));text-align:center;color:var(--cream2);font-size:calc(22 * var(--u));transition:color .3s}
 .hdr-nav a:hover{color:var(--gold)}
@@ -166,8 +165,8 @@ section{position:relative}
 .time{flex:none;font-family:system-ui,sans-serif;font-size:max(11px,calc(14 * var(--u)));color:#fff;white-space:nowrap}
 
 /* טבעת */
-.ring-sec{padding-top:calc(99 * var(--u));overflow:hidden}
-.ring{--cw:calc(1058 * var(--u));--k:calc(var(--cw) / 1058);position:relative;width:var(--cw);aspect-ratio:1;margin:0 auto calc(-48 * var(--u))}
+.ring-sec{height:calc(100vh + 8 * 32vh);overflow:clip}
+.ring{--cw:min(calc(1058 * var(--u)),calc(100vh - var(--hdr) - 90px));--k:calc(var(--cw) / 1058);position:sticky;top:calc(var(--hdr) + (100vh - var(--hdr) - var(--cw)) / 2);width:var(--cw);aspect-ratio:1;margin:0 auto}
 .ring-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ring-svg circle{fill:none;stroke:rgba(0,0,0,.16);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease)}
 .ring-svg circle:nth-child(2){transition-delay:.25s}.ring-svg circle:nth-child(3){transition-delay:.5s}
@@ -224,7 +223,7 @@ section{position:relative}
 
 /* שאלות */
 .faq{padding-bottom:calc(140 * var(--u));overflow:hidden}
-.wm-faq{left:calc(229 * var(--u));bottom:calc(-60 * var(--u));line-height:.8}
+.wm-faq{left:calc(229 * var(--u));bottom:calc(10 * var(--u));line-height:1.1}
 .faq .h70{margin-top:calc(16 * var(--u))}
 .faq-list{width:calc(1028 * var(--u));margin:calc(51 * var(--u)) auto 0;transform:translateX(calc(-22 * var(--u)));position:relative}
 .faq-list details{position:relative;font-size:max(16px,calc(25 * var(--u)));line-height:1.49;margin-bottom:1.49em}
@@ -241,10 +240,10 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
 
 /* צור קשר */
 .contact{min-height:calc(659 * var(--u));background:var(--navy);overflow:hidden;color:#fff}
-.contact-bg{position:absolute;inset:0;background:linear-gradient(269.92deg,#102024 58.08%,rgba(61,123,138,0) 75.58%),url(assets/v2/bf852209b978.jpg) calc(-80 * var(--u) - 13.11% * .55) 0/calc(55.15% + 45 * var(--u)) auto no-repeat}
+.contact-bg{position:absolute;inset:0;background:linear-gradient(269.92deg,#102024 58.08%,rgba(61,123,138,0) 75.58%),url(assets/v2/bf852209b978.jpg) calc(-18.75vw - 15 * var(--u)) 0/calc(55.15% + 45 * var(--u)) auto no-repeat}
 .contact-in{position:relative;width:calc(1920 * var(--u));margin:0 auto;padding:calc(48 * var(--u)) calc(129 * var(--u)) calc(80 * var(--u)) 0;display:flex;flex-direction:column;align-items:flex-start}
-.contact .h70{text-align:right;white-space:nowrap}
-.contact .l2{display:inline-flex;align-items:center;gap:calc(17 * var(--u));padding-right:calc(48 * var(--u))}
+.contact .h70{text-align:right;white-space:nowrap;line-height:1.12}
+.contact .l2{display:inline-flex;align-items:center;gap:calc(17 * var(--u))}
 .contact .l2 .dia{margin:0}
 .cform{display:grid;grid-template-columns:calc(265 * var(--u)) calc(291 * var(--u));column-gap:calc(12 * var(--u));row-gap:calc(36 * var(--u));margin:calc(56 * var(--u)) calc(33 * var(--u)) 0 0}
 .cform label{position:relative;display:block;border-bottom:2px solid rgba(255,255,255,.5);height:calc(37 * var(--u));min-height:30px}
@@ -283,7 +282,6 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
   :root{--hdr:64px}
   .hdr-nav{display:none}
   .hdr-logo{width:96px;top:6px}
-  .hdr.small .hdr-logo{width:56px;top:5px}
   .hdr-cta{left:auto;right:14px;top:14px;width:auto;height:36px;padding:0 16px;border-radius:20px;font-size:15px}
   .hdr-ic{top:13px;width:38px;height:37px}
   .hdr-phone{left:58px}.hdr-wa{left:12px;width:38px;height:37px}
@@ -327,10 +325,10 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
   .tcards::before{top:30px;height:60%}
   .tcard{width:72vw;height:auto;aspect-ratio:402/496;scroll-snap-align:center}
   .tplay{top:38%}
-  .wm-faq{font-size:110px;left:10px;bottom:-10px}
+  .wm-faq{font-size:76px;left:50%;transform:translateX(-50%);bottom:6px}
   .faq-list{width:auto;margin:36px 48px 0 20px;transform:none}
   .faq-list summary::after{right:-30px;width:11px}
-  .contact-bg{background:linear-gradient(0deg,#102024 45%,rgba(16,32,36,.55) 100%),url(assets/v2/bf852209b978.jpg) center top/cover no-repeat}
+  .contact-bg{background:linear-gradient(0deg,#102024 45%,rgba(16,32,36,.55) 100%),url(assets/v2/bf852209b978.jpg) 72% top/cover no-repeat}
   .contact-in{width:auto;padding:50px 20px 60px;align-items:stretch}
   .contact .h70{white-space:normal;font-size:28px;padding:0}
   .contact .l2{padding-right:0}
@@ -906,18 +904,16 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
   const ringIo = new IntersectionObserver(([e]) => e.isIntersecting && ring.classList.add('in'), { threshold: .2 });
   ringIo.observe(ring);
   const ringTick = () => {
+    // האזור ננעץ; ההתקדמות בתוכו קובעת כמה נקודות מוצגות
+    const s = ring.parentElement.getBoundingClientRect();
+    const p = clamp(-s.top / Math.max(1, s.height - vh()));
     if (innerWidth <= 900) {
-      // מובייל: התקדמות בתוך האזור הננעץ קובעת איזה טקסט מוצג
-      const s = ring.parentElement.getBoundingClientRect();
-      const p = clamp(-s.top / Math.max(1, s.height - vh()));
       const a = Math.min(pts.length - 1, Math.floor(p * pts.length));
       pts.forEach((pt, i) => { pt.classList.toggle('on', i <= a); pt.classList.toggle('cur', i === a); });
       return;
     }
-    pts.forEach(pt => pt.classList.remove('cur'));
-    const r = ring.getBoundingClientRect();
-    const p = clamp((vh() * .85 - r.top) / (r.height * .75));
-    pts.forEach((pt, i) => pt.classList.toggle('on', p > (i + 1) / (pts.length + 1)));
+    const k = Math.floor(p * (pts.length + 1));
+    pts.forEach((pt, i) => { pt.classList.remove('cur'); pt.classList.toggle('on', i < k); });
   };
 
   const loop = () => { heroTick(); specTick(); ringTick(); requestAnimationFrame(loop); };
@@ -1032,11 +1028,6 @@ details[open] .ans{animation:ansIn .7s var(--ease)}
     f.allowFullscreen = true; f.title = 'הקליפ של תורה רויס';
     clipBtn.replaceChildren(f);
   }, { once: true });
-
-  // הלוגו קטן בגלילה
-  const hdrBar = $('.hdr');
-  const logoSize = () => hdrBar.classList.toggle('small', scrollY > 40);
-  addEventListener('scroll', logoSize, { passive: true }); logoSize();
 
   // טקסטי ההירו נכנסים מחדש בכל פעם שהמסך שלהם בתצוגה
   const heroIo = new IntersectionObserver(es => es.forEach(e => {
