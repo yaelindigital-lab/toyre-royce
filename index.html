@@ -81,8 +81,8 @@ section{position:relative}
 .hero h1,.hero h2{position:absolute;color:var(--cream2);text-align:right;white-space:nowrap}
 .hero-t1{right:calc(72 * var(--u));top:calc(489 * var(--u))}
 .hero-t1 .ln{font-size:max(24px,3.1vw)}
-.hero-t1 .big{font-size:max(60px,8vw);line-height:1.05}
-.hero-t2 .big{font-size:max(44px,5.5vw);line-height:1.1;margin-top:.15em}
+.hero-t1 .big{font-size:clamp(60px,6.6vw,135px);line-height:1.05}
+.hero-t2 .big{font-size:clamp(44px,4.5vw,92px);line-height:1.1;margin-top:.15em}
 .hero-t2{right:calc(88 * var(--u));top:calc(190 * var(--u));font-size:max(22px,3.6vw)}
 .seq .ln{display:block;opacity:0;transition:opacity 1.5s var(--ease),transform 1.8s var(--ease),filter 1.6s var(--ease),letter-spacing 2.2s var(--ease),clip-path 1.8s var(--ease)}
 .seq .ln:nth-child(1){transform:translateY(40px);filter:blur(16px)}
